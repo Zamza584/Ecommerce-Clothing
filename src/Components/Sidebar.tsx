@@ -1,10 +1,32 @@
 import axios from "axios";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useFilter } from "./FilterContext";
 
 //features: search by categories, keywords, min and max, search. Reset feature.
 
 const Sidebar = () => {
   const [categories, setCategories] = useState<string[]>([]);
+
+  const [keywords, setKeywords] = useState<string[]>([
+    "Shorts",
+    "Trouser",
+    "Shirts",
+    "Dresses",
+    "Shoes",
+  ]);
+
+  const {
+    searchQuery,
+    setSearchQuery,
+    selectedCategory,
+    setSelectedCategory,
+    minPrice,
+    setMinPrice,
+    maxPrice,
+    setMaxPrice,
+    keyword,
+    setKeyword,
+  } = useFilter();
 
   useEffect(() => {
     axios
@@ -28,6 +50,25 @@ const Sidebar = () => {
         setCategories(categoriesList);
       });
   }, []);
+
+  const handleRadioChange = (category: string) => {
+    setSelectedCategory(category);
+  };
+
+  const handleMinPrice = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value: string = e.target.value;
+    setMinPrice(value ? parseFloat(value) : undefined);
+  };
+
+  const handleMaxPrice = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value: string = e.target.value;
+    setMaxPrice(value ? parseFloat(value) : undefined);
+  };
+
+  const handleKeyword = (keyword: string) => {
+    setKeyword(keyword);
+  };
+
   console.log(categories);
 
   return (
@@ -37,6 +78,8 @@ const Sidebar = () => {
           type="text"
           placeholder="Search Product"
           className="m-2 border-2 rounded px-2"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
         />
       </section>
       <section className="flex flex-row">
@@ -44,18 +87,29 @@ const Sidebar = () => {
           type="text"
           placeholder="MIN"
           className="border-2 rounded p-2 w-[45%] mr-[5%]"
+          value={minPrice}
+          onChange={(e) => handleMinPrice(e)}
         />
         <input
           type="text"
           placeholder="MAX"
           className="border-2 rounded p-2 w-[45%]"
+          value={maxPrice}
+          onChange={(e) => handleMaxPrice(e)}
         />
       </section>
       <section className="flex flex-col">
         <h2 className="text-2xl font-bold mb-2">Categories</h2>
-        {categories.map((category) => (
+        {categories.map((category: string, index: number) => (
           <label>
-            <input className="mr-3" type="radio" name="category" />
+            <input
+              className="mr-3"
+              type="radio"
+              key={index}
+              name="category"
+              onChange={() => handleRadioChange(category)}
+              checked={selectedCategory === category}
+            />
             {category}
           </label>
         ))}
@@ -64,11 +118,15 @@ const Sidebar = () => {
         <h2 className="text-2xl font-bold mb-2">Keywords</h2>
         <div className="mb-4">
           <ul>
-            <li>keyword 1</li>
-            <li>keyword 2</li>
-            <li>keyword 3</li>
-            <li>keyword 4</li>
-            <li>keyword 5</li>
+            {keywords.map((keyword: string, index: number) => (
+              <li
+                key={index}
+                className="p-2 border bg-gray-400 cursor-pointer"
+                onClick={() => handleKeyword(keyword)}
+              >
+                {keyword}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
