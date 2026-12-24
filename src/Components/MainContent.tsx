@@ -3,48 +3,55 @@ import { useEffect, useState } from "react";
 import CardDisplay from "./CardDisplay";
 
 interface Product {
-  id: string | undefined;
-  productName: string;
-  productImage: string;
+  id: number;
+  title: string;
   price: number;
+  thumbnail: string;
 }
 
+const categories: string[] = [
+  "mens-shirts",
+  "mens-shoes",
+  "womens-dresses",
+  "womens-jewellery",
+  "womens-shoes",
+];
+
 const MainContent = () => {
-  const [productList, setProductList] = useState<any[]>([]);
+  const [productList, setProductList] = useState<Product[]>([]);
+  const [category, setCategory] = useState<string[]>([]);
 
   useEffect(() => {
-    axios
-      .get(
-        "https://apidojo-hm-hennes-mauritz-v1.p.rapidapi.com/products/v2/list?country=us&lang=en&page=1&pageSize=30",
-        {
-          params: {
-            sort: "RELEVANCE",
-            categoryId: "ladies_all",
-            pageId: "ladies/shop-by-product/view-all",
-          },
-          headers: {
-            "X-RapidAPI-Key": import.meta.env.VITE_XRapidAPIKey,
-            "X-RapidAPI-Host": import.meta.env.VITE_XRapidAPIHost,
-          },
-        },
-      )
-      .then((response) => {
-        console.log(response.data);
-        const productList = response.data.plpList.productList;
-        console.log(productList);
-        setProductList(productList);
-      });
+    const products: any[] = [];
+    try {
+      const fetchProduct = async () => {
+        await Promise.all(
+          categories.map(async (category) => {
+            const response = await axios.get(
+              `https://dummyjson.com/products/category/${category}`,
+            );
+
+            products.push(response.data.products);
+            setProductList(products.flat().reverse());
+          }),
+        );
+      };
+
+      fetchProduct();
+    } catch {
+      console.error("error fetching data");
+    }
   }, []);
 
   return (
-    <div className="bg-blue-600 w-full flex ">
+    <div className="w-full flex flex-wrap flex-1">
       {productList.map((product, index) => (
         <CardDisplay
           key={index}
+          title={product.title}
           id={product.id}
-          title={product.productName}
-          image={product.productImage}
-          price={product.prices[0].price}
+          image={product.thumbnail}
+          price={product.price}
         />
       ))}
     </div>

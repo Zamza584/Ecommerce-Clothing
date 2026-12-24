@@ -5,7 +5,13 @@ import { useFilter } from "./FilterContext";
 //features: search by categories, keywords, min and max, search. Reset feature.
 
 const Sidebar = () => {
-  const [categories, setCategories] = useState<string[]>([]);
+  const categories: string[] = [
+    "Mens Shirts",
+    "Mens Shoes",
+    "Womens Dresses",
+    "Womens Jewellery",
+    "Womens Shoes",
+  ];
 
   const [keywords, setKeywords] = useState<string[]>([
     "Shorts",
@@ -28,28 +34,7 @@ const Sidebar = () => {
     setKeyword,
   } = useFilter();
 
-  useEffect(() => {
-    axios
-      .get(
-        "https://apidojo-hm-hennes-mauritz-v1.p.rapidapi.com/categories/v2/list?lang=eng&country=us",
-        {
-          headers: {
-            "X-RapidAPI-Key": import.meta.env.VITE_XRapidAPIKey,
-            "X-RapidAPI-Host": import.meta.env.VITE_XRapidAPIHost,
-          },
-        },
-      )
-      .then((response) => {
-        const siteStruct = response.data.siteStructure;
-        let categoriesList: string[] = [];
-
-        for (let i = 0; i < siteStruct.length; i++) {
-          categoriesList.push(siteStruct[i].title);
-        }
-
-        setCategories(categoriesList);
-      });
-  }, []);
+  useEffect(() => {}, []);
 
   const handleRadioChange = (category: string) => {
     setSelectedCategory(category);
@@ -68,8 +53,6 @@ const Sidebar = () => {
   const handleKeyword = (keyword: string) => {
     setKeyword(keyword);
   };
-
-  console.log(categories);
 
   return (
     <div className="w-75 bg-emerald-200 h-screen p-4">

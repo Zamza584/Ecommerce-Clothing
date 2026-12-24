@@ -11,7 +11,6 @@ interface FilterContextType {
   setMaxPrice: (price: number | undefined) => void;
   keyword: string;
   setKeyword: (keyword: string) => void;
-  
 }
 
 const FilterContext = createContext<FilterContextType | undefined>(undefined);
