@@ -1,4 +1,3 @@
-import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useFilter } from "./FilterContext";
 
@@ -6,18 +5,18 @@ import { useFilter } from "./FilterContext";
 
 const Sidebar = () => {
   const categories: string[] = [
-    "Mens Shirts",
-    "Mens Shoes",
-    "Womens Dresses",
-    "Womens Jewellery",
-    "Womens Shoes",
+    "mens-shirts",
+    "mens-shoes",
+    "womens-dresses",
+    "womens-jewellery",
+    "womens-shoes",
   ];
 
   const [keywords, setKeywords] = useState<string[]>([
-    "Shorts",
-    "Trouser",
-    "Shirts",
-    "Dresses",
+    "Sneakers",
+    "Shirt",
+    "Earring",
+    "Dress",
     "Shoes",
   ]);
 
@@ -54,6 +53,14 @@ const Sidebar = () => {
     setKeyword(keyword);
   };
 
+  const handleResetFilter = () => {
+    setSearchQuery("");
+    setSelectedCategory("");
+    setMaxPrice(undefined);
+    setMinPrice(undefined);
+    setKeyword("");
+  };
+
   return (
     <div className="w-75 bg-emerald-200 h-screen p-4">
       <section>
@@ -70,21 +77,21 @@ const Sidebar = () => {
           type="text"
           placeholder="MIN"
           className="border-2 rounded p-2 w-[45%] mr-[5%]"
-          value={minPrice}
+          value={minPrice ?? ""}
           onChange={(e) => handleMinPrice(e)}
         />
         <input
           type="text"
           placeholder="MAX"
           className="border-2 rounded p-2 w-[45%]"
-          value={maxPrice}
+          value={maxPrice ?? ""}
           onChange={(e) => handleMaxPrice(e)}
         />
       </section>
       <section className="flex flex-col">
         <h2 className="text-2xl font-bold mb-2">Categories</h2>
         {categories.map((category: string, index: number) => (
-          <label>
+          <label key={category}>
             <input
               className="mr-3"
               type="radio"
@@ -93,7 +100,13 @@ const Sidebar = () => {
               onChange={() => handleRadioChange(category)}
               checked={selectedCategory === category}
             />
-            {category}
+            {category
+              .split("-")
+              .map(
+                (word) =>
+                  word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
+              )
+              .join(" ")}
           </label>
         ))}
       </section>
@@ -113,7 +126,10 @@ const Sidebar = () => {
           </ul>
         </div>
       </section>
-      <button className="rounded-3xl p-4 bg-green-800 text-white cursor-pointer">
+      <button
+        onClick={() => handleResetFilter()}
+        className="rounded-3xl p-4 bg-green-800 text-white cursor-pointer"
+      >
         Reset Filters
       </button>
     </div>
