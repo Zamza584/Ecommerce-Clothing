@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import CardDisplay from "./CardDisplay";
+import { useFilter } from "./FilterContext";
 
 interface Product {
   id: number;
@@ -20,6 +21,8 @@ const categories: string[] = [
 const MainContent = () => {
   const [productList, setProductList] = useState<Product[]>([]);
   const [category, setCategory] = useState<string[]>([]);
+
+  const { maxPrice } = useFilter();
 
   useEffect(() => {
     const products: any[] = [];
@@ -42,6 +45,18 @@ const MainContent = () => {
       console.error("error fetching data");
     }
   }, []);
+
+  const filteredProducts = () => {
+    if (!maxPrice) {
+      productList.forEach((product) => {
+        if (product.price <= maxPrice!) {
+          productList.push(product);
+        }
+      });
+      setProductList(productList);
+    }
+  };
+  filteredProducts();
 
   return (
     <div className="w-full flex flex-wrap flex-1">
