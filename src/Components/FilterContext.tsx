@@ -1,5 +1,14 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 
+
+export interface Product {
+  id: number;
+  title: string;
+  price: number;
+  thumbnail: string;
+  category: string;
+}
+
 interface FilterContextType {
   searchQuery: string;
   setSearchQuery: (query: string) => void;

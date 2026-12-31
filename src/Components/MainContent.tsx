@@ -1,16 +1,10 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import CardDisplay from "./CardDisplay";
 import { useFilter } from "./FilterContext";
+import type { Product } from "./FilterContext";
 import Sidebar from "./Sidebar";
+import CardDisplay from "./CardDisplay";
 
-interface Product {
-  id: number;
-  title: string;
-  price: number;
-  thumbnail: string;
-  category: string;
-}
 
 const categories: string[] = [
   "mens-shirts",
