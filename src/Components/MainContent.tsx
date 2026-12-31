@@ -5,7 +5,6 @@ import type { Product } from "./FilterContext";
 import Sidebar from "./Sidebar";
 import CardDisplay from "./CardDisplay";
 
-
 const categories: string[] = [
   "mens-shirts",
   "mens-shoes",
@@ -90,6 +89,10 @@ const MainContent = () => {
   };
 
   const filteredProducts = getFilteredProducts();
+
+  if (!filteredProducts) {
+    return <div className="text-2xl text-blue-500">...Loading page</div>;
+  }
 
   return (
     <div className="h-screen flex flex-row">

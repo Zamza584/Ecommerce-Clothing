@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import Navbar from "./Components/Navbar";
 import MainContent from "./Components/MainContent";
 import HomeContent from "./Components/HomeContent";
+import ProductPage from "./Components/ProductPage";
 
 function App() {
   return (
@@ -14,6 +15,10 @@ function App() {
           <Routes>
             <Route path="/" element={<HomeContent />}></Route>
             <Route path="/products" element={<MainContent />}></Route>
+            <Route
+              path="/products/product/:id"
+              element={<ProductPage />}
+            ></Route>
           </Routes>
         </div>
       </main>
