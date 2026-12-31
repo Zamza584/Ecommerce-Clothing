@@ -1,16 +1,20 @@
 import "./App.css";
-import Home from "./Components/Home";
 import { Route, BrowserRouter as Router, Routes } from "react-router";
 import Navbar from "./Components/Navbar";
+import MainContent from "./Components/MainContent";
+import HomeContent from "./Components/HomeContent";
 
 function App() {
   return (
     <Router>
-      <div className="h-screen">
+      <div className="w-full">
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />}></Route>
-        </Routes>
+        <div>
+          <Routes>
+            <Route path="/" element={<HomeContent />}></Route>
+            <Route path="/products" element={<MainContent />}></Route>
+          </Routes>
+        </div>
       </div>
     </Router>
   );
